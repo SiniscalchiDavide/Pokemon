@@ -1,0 +1,22 @@
+<div class="type-list-container">
+  <h1>Categorie di Tipi Pokémon</h1>
+  
+  <div *ngIf="loading" class="loading">
+    Caricamento in corso...
+  </div>
+  
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+  
+  <div *ngIf="!loading && !error" class="types-grid">
+    <button 
+      *ngFor="let type of types" 
+      (click)="selectType(type.name)"
+      class="type-button"
+      [attr.data-type]="type.name">
+      {{ type.name }}
+    </button>
+  </div>
+</div>
+
