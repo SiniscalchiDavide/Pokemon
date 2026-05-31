@@ -1,0 +1,28 @@
+<div class="pokemon-list-container">
+  <div class="header">
+    <button (click)="goBack()" class="back-button">← Indietro</button>
+    <h1>Pokémon di tipo: <span class="type-name">{{ typeName }}</span></h1>
+  </div>
+  
+  <div *ngIf="loading" class="loading">
+    Caricamento in corso...
+  </div>
+  
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+  
+  <div *ngIf="!loading && !error" class="pokemon-grid">
+    <button 
+      *ngFor="let pokemon of pokemonList" 
+      (click)="selectPokemon(pokemon.name)"
+      class="pokemon-card">
+      <span class="pokemon-name">{{ pokemon.name }}</span>
+    </button>
+  </div>
+  
+  <div *ngIf="!loading && !error && pokemonList.length === 0" class="no-data">
+    Nessun Pokémon trovato per questo tipo.
+  </div>
+</div>
+
